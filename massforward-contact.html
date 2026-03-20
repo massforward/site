@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact & Consultation | MassForward</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-low": "#f2f4f6",
+          "surface": "#f8f9fb",
+          "secondary-fixed-dim": "#c6c6c9",
+          "outline-variant": "#c4c6cf",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e2e2e5",
+          "surface-tint": "#004ced",
+          "surface-container-high": "#e6e8ea",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed-dim": "#b7c4ff",
+          "on-surface-variant": "#44474e",
+          "on-surface": "#191c1e",
+          "primary-container": "#00195f",
+          "on-primary": "#ffffff",
+          "tertiary-fixed-dim": "#2cdebf",
+          "tertiary-fixed": "#58fbda",
+          "surface-dim": "#d8dadc",
+          "primary": "#00072b",
+          "on-tertiary": "#ffffff",
+          "surface-container": "#eceef0",
+          "on-primary-container": "#5d7fff",
+        },
+        fontFamily: {
+          "headline": ["Newsreader", "serif"],
+          "body": ["Manrope", "sans-serif"],
+          "label": ["Manrope", "sans-serif"]
+        },
+        borderRadius: {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "9999px"
+        },
+      },
+    },
+  }
+</script>
+<style>
+  /* ── Custom utilities ── */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .momentum-bar {
+    width: 2px;
+    flex-shrink: 0;
+    background-color: #58fbda;
+  }
+  .signature-gradient {
+    background: linear-gradient(135deg, #00072b 0%, #00195f 100%);
+  }
+  .cloud-shadow {
+    box-shadow: 0 20px 80px rgba(25, 28, 30, 0.07);
+  }
+  .cloud-shadow-md {
+    box-shadow: 0 12px 48px rgba(25, 28, 30, 0.08);
+  }
+
+  /* ── Mobile hamburger ── */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* ── Smooth transitions ── */
+  a, button { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* ── Input focus ── */
+  .sovereign-input {
+    background: #f2f4f6;
+    border: none;
+    border-bottom: 2px solid #c4c6cf;
+    outline: none;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    padding: 0.75rem 0.25rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    color: #191c1e;
+  }
+  .sovereign-input:focus {
+    border-bottom-color: #004ced;
+  }
+  .sovereign-input::placeholder {
+    color: #74777f;
+  }
+  select.sovereign-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2374777f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    padding-right: 1.5rem;
+  }
+
+  /* ── Section entrance animation ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* ── Offices image hover ── */
+  .office-card img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .office-card:hover img { transform: scale(1.07); }
+
+  /* ── Mobile: stack elite overlay naturally ── */
+  @media (max-width: 767px) {
+    .elite-overlay {
+      position: static !important;
+      margin-top: -1rem;
+      margin-left: 1rem;
+      margin-right: 1rem;
+    }
+  }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+
+<!-- ════════════════════════════════════
+     TOP NAV
+════════════════════════════════════ -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl cloud-shadow">
+  <div class="flex justify-between items-center w-full px-5 sm:px-8 py-4 max-w-screen-2xl mx-auto">
+
+    <!-- Logo -->
+    <div class="text-xl sm:text-2xl font-black tracking-tighter text-primary" style="font-family:'Manrope',sans-serif;">MassForward</div>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8 lg:gap-10">
+      <a class="text-slate-600 hover:text-teal-500 font-label tracking-tight text-sm" href="#">Expertise</a>
+      <a class="text-slate-600 hover:text-teal-500 font-label tracking-tight text-sm" href="#">Case Studies</a>
+      <a class="text-slate-600 hover:text-teal-500 font-label tracking-tight text-sm" href="#">Insights</a>
+      <a class="text-primary font-bold border-b-2 border-teal-400 pb-0.5 font-label tracking-tight text-sm" href="#">About</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- CTA — hidden on xs, visible sm+ -->
+      <button class="hidden sm:block signature-gradient text-white px-5 py-2.5 font-label font-semibold text-xs tracking-wide hover:scale-95 rounded-DEFAULT">
+        Strategic Consultation
+      </button>
+
+      <!-- Hamburger — mobile only -->
+      <button id="hamburger" class="md:hidden p-2 text-primary" aria-label="Open menu">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobile-menu" class="flex-col md:hidden bg-white/95 backdrop-blur-xl border-t border-surface-container-low px-5 py-6 gap-5">
+    <a class="text-slate-600 font-label text-sm tracking-tight" href="#">Expertise</a>
+    <a class="text-slate-600 font-label text-sm tracking-tight" href="#">Case Studies</a>
+    <a class="text-slate-600 font-label text-sm tracking-tight" href="#">Insights</a>
+    <a class="text-primary font-bold font-label text-sm tracking-tight border-b-2 border-teal-400 pb-0.5 w-fit" href="#">About</a>
+    <button class="signature-gradient text-white px-6 py-3 font-label font-semibold text-sm tracking-wide rounded-DEFAULT mt-2">
+      Strategic Consultation
+    </button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<main class="pt-24 sm:pt-28 md:pt-32">
+  <section class="max-w-screen-2xl mx-auto px-5 sm:px-8 mb-16 sm:mb-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+      <!-- Headline block -->
+      <div class="md:col-span-8 fade-up">
+        <div class="flex gap-4 sm:gap-6 items-start">
+          <div class="momentum-bar h-16 sm:h-20 mt-3 sm:mt-4"></div>
+          <div>
+            <span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant block mb-3">Contact MassForward</span>
+            <h1 class="font-headline italic text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-primary tracking-tight leading-none">
+              The Future is<br/>Built By Design.
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtext -->
+      <div class="md:col-span-4 md:flex md:flex-col md:justify-end fade-up delay-1">
+        <p class="font-body text-base sm:text-lg text-on-surface-variant leading-relaxed">
+          We specialize in high-stakes strategy for entities that define tomorrow. Connect with our global partner network today.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       FORM + SIDEBAR
+  ════════════════════════════════════ -->
+  <section class="max-w-screen-2xl mx-auto px-5 sm:px-8 mb-24 sm:mb-32">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+
+      <!-- Form card -->
+      <div class="lg:col-span-7 bg-surface-container-lowest p-6 sm:p-10 lg:p-12 cloud-shadow rounded-DEFAULT fade-up delay-1">
+        <h2 class="font-headline text-3xl sm:text-4xl text-primary mb-8 sm:mb-10">Initial Inquiry</h2>
+        <form class="space-y-7 sm:space-y-9">
+
+          <!-- Row 1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Full Name</label>
+              <input class="sovereign-input" placeholder="Alexander Sterling" type="text"/>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Corporate Email</label>
+              <input class="sovereign-input" placeholder="sterling@global-inc.com" type="email"/>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Organization</label>
+              <input class="sovereign-input" placeholder="Fortune 500 Entity" type="text"/>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Subject Area</label>
+              <select class="sovereign-input">
+                <option>Market Expansion Strategy</option>
+                <option>Digital Sovereignty</option>
+                <option>Operations Design</option>
+                <option>Policy Advisory</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Textarea -->
+          <div class="flex flex-col gap-2">
+            <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Engagement Details</label>
+            <textarea class="sovereign-input resize-none" placeholder="Briefly describe the scale and scope of the strategic challenge..." rows="5"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <button type="submit" class="signature-gradient text-white px-8 py-3.5 font-label font-semibold text-sm tracking-wide hover:scale-95 rounded-DEFAULT w-full sm:w-auto">
+              Request Consultation
+            </button>
+            <span class="font-body text-xs text-on-surface-variant">Priority response within 12 hours</span>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-5 flex flex-col gap-6 fade-up delay-2">
+
+        <!-- Executive Access card -->
+        <div class="signature-gradient p-7 sm:p-8 rounded-DEFAULT text-white flex-1">
+          <span class="font-label text-xs uppercase tracking-[0.25em] text-tertiary-fixed block mb-4">Direct Line</span>
+          <h3 class="font-headline text-2xl sm:text-3xl italic mb-4 leading-tight">Executive Partner Access</h3>
+          <p class="font-body text-sm opacity-80 leading-relaxed mb-8">
+            Our partners are available for urgent inquiries requiring immediate sovereign strategy deployment.
+          </p>
+          <div class="space-y-4">
+            <a href="tel:+12125550198" class="flex items-center gap-4 group">
+              <span class="material-symbols-outlined text-tertiary-fixed text-xl">call</span>
+              <span class="font-label text-sm group-hover:text-tertiary-fixed">+1 (212) 555-0198</span>
+            </a>
+            <a href="mailto:partners@massforward.com" class="flex items-center gap-4 group">
+              <span class="material-symbols-outlined text-tertiary-fixed text-xl">mail</span>
+              <span class="font-label text-sm group-hover:text-tertiary-fixed">partners@massforward.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Security notice -->
+        <div class="bg-surface-container-high p-6 sm:p-7 rounded-DEFAULT">
+          <div class="flex items-center gap-3 mb-3 text-primary">
+            <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">verified</span>
+            <span class="font-label font-bold uppercase tracking-widest text-xs">Security Notice</span>
+          </div>
+          <p class="font-body text-sm text-on-surface-variant leading-relaxed">
+            All communications with MassForward are protected by end-to-end proprietary encryption protocols. Your data is managed under sovereign confidentiality standards.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       REGIONAL HEADQUARTERS
+  ════════════════════════════════════ -->
+  <section class="max-w-screen-2xl mx-auto px-5 sm:px-8 mb-24 sm:mb-32">
+
+    <div class="mb-10 sm:mb-14 fade-up">
+      <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2 block">Global Presence</span>
+      <h2 class="font-headline text-4xl sm:text-5xl text-primary">Regional Headquarters</h2>
+    </div>
+
+    <!-- Mobile: horizontal scroll cards / Desktop: 3-col grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+
+      <!-- London -->
+      <div class="office-card group cursor-pointer fade-up delay-1">
+        <div class="h-56 sm:h-72 md:h-80 lg:h-96 w-full overflow-hidden rounded-DEFAULT mb-5 relative">
+          <img class="w-full h-full object-cover" alt="Modern architectural glass building in London"
+            src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80"/>
+          <div class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500"></div>
+        </div>
+        <h4 class="font-headline text-xl sm:text-2xl text-primary mb-1.5">London</h4>
+        <p class="font-body text-on-surface-variant text-sm mb-4 leading-relaxed">The Shard, Level 54, 32 London Bridge St.<br/>London SE1 9SG, United Kingdom</p>
+        <a class="font-label text-xs uppercase tracking-widest text-primary border-b border-teal-400 pb-0.5 inline-block hover:text-teal-600" href="#">View Location</a>
+      </div>
+
+      <!-- New York -->
+      <div class="office-card group cursor-pointer fade-up delay-2">
+        <div class="h-56 sm:h-72 md:h-80 lg:h-96 w-full overflow-hidden rounded-DEFAULT mb-5 relative">
+          <img class="w-full h-full object-cover" alt="Skyscraper in New York City"
+            src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=800&q=80"/>
+          <div class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500"></div>
+        </div>
+        <h4 class="font-headline text-xl sm:text-2xl text-primary mb-1.5">New York</h4>
+        <p class="font-body text-on-surface-variant text-sm mb-4 leading-relaxed">One World Trade Center, Suite 85<br/>New York, NY 10007, United States</p>
+        <a class="font-label text-xs uppercase tracking-widest text-primary border-b border-teal-400 pb-0.5 inline-block hover:text-teal-600" href="#">View Location</a>
+      </div>
+
+      <!-- Singapore -->
+      <div class="office-card group cursor-pointer fade-up delay-3 sm:col-span-2 md:col-span-1">
+        <div class="h-56 sm:h-72 md:h-80 lg:h-96 w-full overflow-hidden rounded-DEFAULT mb-5 relative">
+          <img class="w-full h-full object-cover" alt="Futuristic building in Singapore"
+            src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80"/>
+          <div class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500"></div>
+        </div>
+        <h4 class="font-headline text-xl sm:text-2xl text-primary mb-1.5">Singapore</h4>
+        <p class="font-body text-on-surface-variant text-sm mb-4 leading-relaxed">Marina Bay Financial Centre, Tower 3<br/>12 Marina Blvd, Singapore 018982</p>
+        <a class="font-label text-xs uppercase tracking-widest text-primary border-b border-teal-400 pb-0.5 inline-block hover:text-teal-600" href="#">View Location</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       JOIN OUR TEAM
+  ════════════════════════════════════ -->
+  <section class="max-w-screen-2xl mx-auto px-5 sm:px-8 mb-24 sm:mb-32">
+    <div class="bg-surface-container-low p-7 sm:p-12 lg:p-16 rounded-DEFAULT grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Text -->
+      <div class="fade-up">
+        <span class="font-label text-xs uppercase tracking-[0.3em] text-teal-600 block mb-5">Career Trajectory</span>
+        <h2 class="font-headline text-4xl sm:text-5xl text-primary mb-7 leading-tight italic">
+          Join the Vanguard of<br class="hidden sm:block"/> Strategic Intelligence
+        </h2>
+        <p class="font-body text-base sm:text-lg text-on-surface-variant mb-8 leading-relaxed">
+          We are perpetually seeking exceptional minds—those who possess the rare intersection of deep technical literacy and executive intuition. At MassForward, you don't just consult; you shape the digital sovereignty of nations and global enterprises.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <div class="bg-surface-container-lowest px-4 py-2 rounded-full font-label text-xs font-semibold tracking-wider text-primary cloud-shadow-md">Quantitative Analysts</div>
+          <div class="bg-surface-container-lowest px-4 py-2 rounded-full font-label text-xs font-semibold tracking-wider text-primary cloud-shadow-md">Systems Architects</div>
+          <div class="bg-surface-container-lowest px-4 py-2 rounded-full font-label text-xs font-semibold tracking-wider text-primary cloud-shadow-md">Policy Advisors</div>
+        </div>
+      </div>
+
+      <!-- Image + overlay -->
+      <div class="relative fade-up delay-1">
+        <div class="aspect-square bg-white cloud-shadow p-1 rounded-DEFAULT overflow-hidden">
+          <img class="w-full h-full object-cover"
+            alt="Minimal white professional office"
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80"/>
+        </div>
+        <!-- Elite overlay — positioned on desktop, stacked below on mobile -->
+        <div class="elite-overlay lg:absolute lg:-bottom-8 lg:-left-8 signature-gradient p-8 sm:p-10 text-white lg:max-w-xs cloud-shadow rounded-DEFAULT">
+          <span class="font-headline text-3xl sm:text-4xl italic block mb-2">Elite Only.</span>
+          <p class="font-body text-sm opacity-80 mb-5">Current acceptance rate: 1.4% of total applicants.</p>
+          <a class="font-label text-xs uppercase tracking-widest text-tertiary-fixed border-b border-tertiary-fixed pb-0.5 inline-block hover:opacity-80" href="#">View Open Roles</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer class="bg-blue-950 w-full pt-14 sm:pt-20 pb-10">
+  <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 px-5 sm:px-8 lg:px-12 max-w-screen-2xl mx-auto gap-10 sm:gap-12">
+
+    <!-- Brand -->
+    <div class="col-span-2 sm:col-span-2 md:col-span-1 mb-4 sm:mb-0">
+      <div class="text-2xl sm:text-3xl font-black text-white mb-5" style="font-family:'Manrope',sans-serif;">MassForward</div>
+      <p class="font-headline text-base text-slate-100 leading-relaxed italic opacity-80">
+        The Digital Sovereign of Strategy.
+      </p>
+    </div>
+
+    <!-- Expertise -->
+    <div>
+      <h5 class="font-label text-xs uppercase tracking-widest text-teal-400 mb-5">Expertise</h5>
+      <ul class="space-y-3.5">
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Strategic Innovation</a></li>
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Operations Design</a></li>
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Digital Sovereignty</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h5 class="font-label text-xs uppercase tracking-widest text-teal-400 mb-5">Resources</h5>
+      <ul class="space-y-3.5">
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Global Offices</a></li>
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Careers</a></li>
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Insights Journal</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal -->
+    <div>
+      <h5 class="font-label text-xs uppercase tracking-widest text-teal-400 mb-5">Legal</h5>
+      <ul class="space-y-3.5">
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Privacy Policy</a></li>
+        <li><a class="text-slate-400 hover:text-white font-body text-sm" href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Footer bar -->
+  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 mt-14 pt-7 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <p class="font-body text-slate-400 text-xs sm:text-sm">© 2024 MassForward. The Digital Sovereign of Strategy.</p>
+    <div class="flex gap-5">
+      <span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-teal-400 text-xl">public</span>
+      <span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-teal-400 text-xl">share</span>
+      <span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-teal-400 text-xl">lock</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

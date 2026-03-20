@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Studies | MassForward</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-low":      "#f2f4f6",
+          "surface":                     "#f8f9fb",
+          "surface-container-high":     "#e6e8ea",
+          "outline-variant":            "#c4c6cf",
+          "surface-container-lowest":   "#ffffff",
+          "secondary-container":        "#e2e2e5",
+          "surface-tint":               "#004ced",
+          "surface-container-highest":  "#e0e3e5",
+          "primary-fixed-dim":          "#b7c4ff",
+          "on-surface-variant":         "#44474e",
+          "on-surface":                 "#191c1e",
+          "primary-container":          "#00195f",
+          "on-primary":                 "#ffffff",
+          "tertiary-fixed-dim":         "#2cdebf",
+          "tertiary-fixed":             "#58fbda",
+          "on-tertiary-fixed":          "#00201a",
+          "on-tertiary-container":      "#009a83",
+          "primary":                    "#00072b",
+          "outline":                    "#74777f",
+          "surface-container":          "#eceef0",
+          "on-primary-container":       "#5d7fff",
+          "on-secondary-container":     "#636467",
+        },
+        fontFamily: {
+          "headline": ["Newsreader", "serif"],
+          "body":     ["Manrope", "sans-serif"],
+          "label":    ["Manrope", "sans-serif"],
+        },
+        borderRadius: {
+          "DEFAULT": "0.125rem",
+          "lg":      "0.25rem",
+          "xl":      "0.5rem",
+          "full":    "9999px",
+        },
+      },
+    },
+  }
+</script>
+<style>
+  /* ── Icons ── */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+
+  /* ── Brand marks ── */
+  .momentum-bar   { width: 2px; flex-shrink: 0; background-color: #58fbda; }
+  .signature-grad { background: linear-gradient(135deg, #00072b 0%, #00195f 100%); }
+  .cloud-shadow   { box-shadow: 0 20px 80px rgba(25,28,30,.06); }
+  .cloud-shadow-sm{ box-shadow: 0 8px 32px  rgba(25,28,30,.07); }
+
+  /* ── Glass nav ── */
+  .glass-nav {
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* ── Mobile menu ── */
+  #mobile-menu        { display: none; }
+  #mobile-menu.open   { display: flex; }
+
+  /* ── Smooth everything ── */
+  a, button { transition: all .3s cubic-bezier(.16,1,.3,1); }
+
+  /* ── Entrance animation ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0);    }
+  }
+  .fade-up  { animation: fadeUp .65s cubic-bezier(.16,1,.3,1) both; }
+  .d1 { animation-delay:.08s; }
+  .d2 { animation-delay:.16s; }
+  .d3 { animation-delay:.24s; }
+  .d4 { animation-delay:.32s; }
+
+  /* ── Image hover reveal ── */
+  .case-img { transition: transform .7s cubic-bezier(.16,1,.3,1), filter .7s ease; }
+  .case-card:hover .case-img { transform: scale(1.05); filter: grayscale(0%) !important; }
+
+  /* ── Filter chips ── */
+  .filter-chip          { cursor: pointer; user-select: none; }
+  .filter-chip.active   { background: #00072b; color: #fff; }
+  .filter-chip:not(.active):hover { background: #e6e8ea; }
+
+  /* ── Email input in footer ── */
+  .footer-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: .875rem;
+    width: 100%;
+  }
+  .footer-input::placeholder { color: #64748b; }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-[0_20px_80px_rgba(25,28,30,0.06)]">
+  <div class="flex justify-between items-center w-full px-5 sm:px-8 py-4 max-w-screen-2xl mx-auto">
+
+    <!-- Logo -->
+    <div class="text-xl sm:text-2xl font-black tracking-tighter text-primary" style="font-family:'Manrope',sans-serif;">MassForward</div>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-7 lg:gap-8">
+      <a class="text-slate-600 hover:text-primary font-label text-sm tracking-tight" href="#">Expertise</a>
+      <a class="text-primary font-bold border-b-2 border-teal-400 pb-0.5 font-label text-sm tracking-tight" href="#">Case Studies</a>
+      <a class="text-slate-600 hover:text-primary font-label text-sm tracking-tight" href="#">Insights</a>
+      <a class="text-slate-600 hover:text-primary font-label text-sm tracking-tight" href="#">About</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Search — lg only -->
+      <div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-2">
+        <span class="material-symbols-outlined text-outline text-base">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm font-label w-44 outline-none" placeholder="Search case studies…" type="text"/>
+      </div>
+
+      <!-- CTA — sm+ -->
+      <button class="hidden sm:block signature-grad text-white px-5 py-2.5 font-label font-semibold text-xs tracking-wide hover:scale-95 rounded-DEFAULT">
+        Strategic Consultation
+      </button>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden p-2 text-primary" aria-label="Open menu">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobile-menu" class="flex-col md:hidden bg-white/95 backdrop-blur-xl border-t border-surface-container-low px-5 py-6 gap-5">
+    <a class="text-slate-600 font-label text-sm" href="#">Expertise</a>
+    <a class="text-primary font-bold border-b-2 border-teal-400 pb-0.5 w-fit font-label text-sm" href="#">Case Studies</a>
+    <a class="text-slate-600 font-label text-sm" href="#">Insights</a>
+    <a class="text-slate-600 font-label text-sm" href="#">About</a>
+    <!-- Mobile search -->
+    <div class="flex items-center bg-surface-container-low px-4 py-2.5 rounded-full gap-2 mt-1">
+      <span class="material-symbols-outlined text-outline text-base">search</span>
+      <input class="bg-transparent border-none focus:ring-0 text-sm font-label w-full outline-none" placeholder="Search case studies…" type="text"/>
+    </div>
+    <button class="signature-grad text-white px-6 py-3 font-label font-semibold text-sm tracking-wide rounded-DEFAULT">
+      Strategic Consultation
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<main class="pt-24 sm:pt-28 md:pt-32">
+  <header class="px-5 sm:px-8 py-12 sm:py-16 md:py-20 max-w-screen-2xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+
+      <!-- Headline -->
+      <div class="md:col-span-8 fade-up">
+        <div class="flex items-stretch gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <div class="momentum-bar"></div>
+          <h1 class="font-headline text-5xl sm:text-6xl md:text-7xl lg:text-8xl italic tracking-tighter text-primary leading-none">
+            The Proof of<br/>Sovereignty.
+          </h1>
+        </div>
+        <p class="font-body text-base sm:text-lg lg:text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+          Explore our portfolio of high-stakes transformations. From global energy grids to emergent tech ecosystems, we deliver the precision required for market dominance.
+        </p>
+      </div>
+
+      <!-- Network Impact stat -->
+      <div class="md:col-span-4 fade-up d1">
+        <div class="bg-secondary-container p-7 sm:p-8 rounded-DEFAULT">
+          <div class="font-label text-xs font-bold uppercase tracking-widest text-on-secondary-container mb-2">Network Impact</div>
+          <div class="font-headline text-4xl sm:text-5xl text-primary mb-1">$14B+</div>
+          <div class="font-body text-sm text-on-secondary-container">Value unlocked for clients in 2023.</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       SECTOR FILTERS
+  ══════════════════════════════════════ -->
+  <section class="px-5 sm:px-8 mb-10 sm:mb-14 max-w-screen-2xl mx-auto fade-up d2">
+    <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+      <span class="font-label text-sm font-bold text-primary mr-1 sm:mr-3">Sector Focus:</span>
+      <span class="filter-chip active bg-primary text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">All Sectors</span>
+      <span class="filter-chip bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">Energy</span>
+      <span class="filter-chip bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">Tech</span>
+      <span class="filter-chip bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">Healthcare</span>
+      <span class="filter-chip bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">Finance</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CASE STUDIES GRID
+  ══════════════════════════════════════ -->
+  <section class="px-5 sm:px-8 pb-24 sm:pb-32 max-w-screen-2xl mx-auto">
+    <div class="flex flex-col gap-8 sm:gap-10 lg:gap-12">
+
+      <!-- ── FEATURED CASE ── -->
+      <article class="case-card group overflow-hidden rounded-DEFAULT cloud-shadow bg-surface-container-lowest fade-up d1">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+
+          <!-- Image — full width on mobile, left col on desktop -->
+          <div class="h-64 sm:h-80 lg:h-full min-h-[320px] relative overflow-hidden">
+            <img class="case-img w-full h-full object-cover grayscale scale-105"
+              alt="Modern geometric glass architecture"
+              src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&q=80"/>
+            <div class="absolute top-5 left-5 sm:top-7 sm:left-7">
+              <span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] rounded-full">Energy</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+            <div class="font-label text-[10px] font-bold text-outline-variant mb-3 tracking-widest uppercase">Transformation Strategy</div>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-primary mb-5 leading-tight">
+              Decarbonizing the North Sea Infrastructure.
+            </h2>
+            <p class="font-body text-on-surface-variant mb-7 leading-relaxed text-sm sm:text-base lg:text-lg">
+              We orchestrated a multi-year transition for a legacy energy titan, integrating AI-driven grid optimization that reduced carbon intensity by 42% while increasing EBITDA by $1.2B.
+            </p>
+            <!-- Stats -->
+            <div class="flex items-center gap-8 sm:gap-12 mb-8">
+              <div>
+                <div class="font-headline text-2xl sm:text-3xl text-primary">42%</div>
+                <div class="font-label text-[10px] uppercase tracking-widest text-outline mt-0.5">CO₂ Reduction</div>
+              </div>
+              <div>
+                <div class="font-headline text-2xl sm:text-3xl text-primary">$1.2B</div>
+                <div class="font-label text-[10px] uppercase tracking-widest text-outline mt-0.5">EBITDA Growth</div>
+              </div>
+            </div>
+            <a class="group/link flex items-center gap-2 font-label text-sm font-extrabold text-primary w-fit" href="#">
+              VIEW FULL CASE
+              <span class="material-symbols-outlined text-base group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── TWO-COL CARDS ── -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+
+        <!-- Quantum Ledger -->
+        <article class="case-card group bg-surface-container-lowest rounded-DEFAULT cloud-shadow overflow-hidden flex flex-col fade-up d2">
+          <div class="relative overflow-hidden" style="aspect-ratio:16/9;">
+            <img class="case-img w-full h-full object-cover grayscale"
+              alt="Digital data dashboard"
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80"/>
+            <div class="absolute top-5 left-5">
+              <span class="bg-secondary-container text-on-secondary-container px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] rounded-full">Tech</span>
+            </div>
+          </div>
+          <div class="p-7 sm:p-8 flex flex-col flex-grow">
+            <div class="font-label text-[10px] font-bold text-outline-variant mb-3 tracking-widest uppercase">Digital Sovereignty</div>
+            <h3 class="font-headline text-2xl sm:text-3xl text-primary mb-3 leading-tight">The Quantum Ledger Initiative.</h3>
+            <p class="font-body text-sm text-on-surface-variant mb-7 leading-relaxed flex-grow">
+              Designing a post-quantum cryptographic framework for a central bank, securing over $200B in daily transactional volume against emerging threats.
+            </p>
+            <a class="font-label text-xs font-bold text-primary border-b-2 border-transparent hover:border-tertiary-fixed pb-0.5 w-fit" href="#">VIEW FULL CASE</a>
+          </div>
+        </article>
+
+        <!-- Precision Biotech -->
+        <article class="case-card group bg-surface-container-lowest rounded-DEFAULT cloud-shadow overflow-hidden flex flex-col fade-up d3">
+          <div class="relative overflow-hidden" style="aspect-ratio:16/9;">
+            <img class="case-img w-full h-full object-cover grayscale"
+              alt="Clean laboratory environment"
+              src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80"/>
+            <div class="absolute top-5 left-5">
+              <span class="bg-secondary-container text-on-secondary-container px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] rounded-full">Healthcare</span>
+            </div>
+          </div>
+          <div class="p-7 sm:p-8 flex flex-col flex-grow">
+            <div class="font-label text-[10px] font-bold text-outline-variant mb-3 tracking-widest uppercase">Clinical Innovation</div>
+            <h3 class="font-headline text-2xl sm:text-3xl text-primary mb-3 leading-tight">Precision Biotech Scaling.</h3>
+            <p class="font-body text-sm text-on-surface-variant mb-7 leading-relaxed flex-grow">
+              Accelerated the market entry of a novel gene therapy by re-engineering the global supply chain, cutting operational latency by 65%.
+            </p>
+            <a class="font-label text-xs font-bold text-primary border-b-2 border-transparent hover:border-tertiary-fixed pb-0.5 w-fit" href="#">VIEW FULL CASE</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ── CTA BANNER ── -->
+      <article class="signature-grad rounded-DEFAULT p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 fade-up d2">
+        <div class="max-w-xl">
+          <h2 class="font-headline text-3xl sm:text-4xl text-white mb-3 leading-tight">Ready to define your own case study?</h2>
+          <p class="font-body text-slate-300 text-base sm:text-lg leading-relaxed">Our partners typically realize a 3.5x return on strategic investment within the first 18 months.</p>
+        </div>
+        <div class="flex flex-col gap-3 w-full sm:w-auto flex-shrink-0">
+          <button class="bg-tertiary-fixed text-on-tertiary-fixed px-8 py-3.5 font-label font-black tracking-tight rounded-DEFAULT hover:bg-white transition-colors text-sm text-center">
+            Start Engagement
+          </button>
+          <button class="border border-white/20 text-white px-8 py-3.5 font-label font-black tracking-tight rounded-DEFAULT hover:bg-white/10 transition-colors text-sm text-center">
+            Download Annual Report
+          </button>
+        </div>
+      </article>
+
+      <!-- ── THREE COMPACT CARDS ── -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+        <article class="case-card group bg-surface-container-lowest rounded-DEFAULT cloud-shadow-sm overflow-hidden border border-outline-variant/15 fade-up d1">
+          <div class="p-6 sm:p-7 lg:p-8">
+            <div class="font-label text-[10px] font-bold text-on-tertiary-container mb-3 tracking-widest uppercase">Operations</div>
+            <h3 class="font-headline text-xl sm:text-2xl text-primary mb-3 leading-tight">Autonomous Logistics Hubs.</h3>
+            <p class="font-body text-sm text-on-surface-variant mb-6 leading-relaxed">
+              Implementing robotics across 12 Pan-European distribution centers for a retail conglomerate.
+            </p>
+            <a class="font-label text-xs font-bold text-primary flex items-center gap-1 group/link w-fit" href="#">
+              Read More
+              <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">chevron_right</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="case-card group bg-surface-container-lowest rounded-DEFAULT cloud-shadow-sm overflow-hidden border border-outline-variant/15 fade-up d2">
+          <div class="p-6 sm:p-7 lg:p-8">
+            <div class="font-label text-[10px] font-bold text-on-tertiary-container mb-3 tracking-widest uppercase">Digital</div>
+            <h3 class="font-headline text-xl sm:text-2xl text-primary mb-3 leading-tight">Neo-Bank Market Entry.</h3>
+            <p class="font-body text-sm text-on-surface-variant mb-6 leading-relaxed">
+              Launching a mobile-first banking platform in Southeast Asia, reaching 1M users in 90 days.
+            </p>
+            <a class="font-label text-xs font-bold text-primary flex items-center gap-1 group/link w-fit" href="#">
+              Read More
+              <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">chevron_right</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="case-card group bg-surface-container-lowest rounded-DEFAULT cloud-shadow-sm overflow-hidden border border-outline-variant/15 sm:col-span-2 lg:col-span-1 fade-up d3">
+          <div class="p-6 sm:p-7 lg:p-8">
+            <div class="font-label text-[10px] font-bold text-on-tertiary-container mb-3 tracking-widest uppercase">Strategy</div>
+            <h3 class="font-headline text-xl sm:text-2xl text-primary mb-3 leading-tight">Automotive M&A Advisory.</h3>
+            <p class="font-body text-sm text-on-surface-variant mb-6 leading-relaxed">
+              Guiding a $4.2B acquisition in the EV battery space, navigating complex regulatory landscapes.
+            </p>
+            <a class="font-label text-xs font-bold text-primary flex items-center gap-1 group/link w-fit" href="#">
+              Read More
+              <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">chevron_right</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="bg-blue-950 w-full pt-14 sm:pt-20 pb-10">
+  <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 px-5 sm:px-8 lg:px-12 max-w-screen-2xl mx-auto gap-10 sm:gap-12">
+
+    <!-- Brand -->
+    <div class="col-span-2 sm:col-span-2 md:col-span-1 mb-2 sm:mb-0">
+      <div class="text-2xl sm:text-3xl font-black text-white mb-5" style="font-family:'Manrope',sans-serif;">MassForward</div>
+      <p class="font-headline italic text-slate-100 text-base leading-relaxed opacity-80">The Digital Sovereign of Strategy.</p>
+    </div>
+
+    <!-- Capabilities -->
+    <div>
+      <h4 class="font-label font-bold text-teal-400 mb-5 uppercase tracking-widest text-xs">Capabilities</h4>
+      <ul class="space-y-3.5">
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Strategy</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Innovation</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Operations</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Digital</a></li>
+      </ul>
+    </div>
+
+    <!-- Firm -->
+    <div>
+      <h4 class="font-label font-bold text-teal-400 mb-5 uppercase tracking-widest text-xs">Firm</h4>
+      <ul class="space-y-3.5">
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Careers</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Global Offices</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Privacy Policy</a></li>
+        <li><a class="font-body text-slate-400 hover:text-white text-sm" href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <!-- Briefing -->
+    <div class="col-span-2 sm:col-span-1">
+      <h4 class="font-label font-bold text-teal-400 mb-5 uppercase tracking-widest text-xs">Briefing</h4>
+      <p class="font-body text-slate-400 text-sm mb-5 leading-relaxed">Subscribe to our monthly strategic dispatch.</p>
+      <div class="flex items-center border-b border-slate-700 pb-2 gap-2">
+        <input class="footer-input" placeholder="Email address" type="email"/>
+        <button class="text-teal-400 flex-shrink-0">
+          <span class="material-symbols-outlined text-xl">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="px-5 sm:px-8 lg:px-12 max-w-screen-2xl mx-auto mt-12 sm:mt-16 pt-7 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <p class="font-body text-slate-500 text-xs">© 2024 MassForward. All rights reserved.</p>
+    <div class="flex gap-5">
+      <a class="text-slate-500 hover:text-teal-400" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+      <a class="text-slate-500 hover:text-teal-400" href="#"><span class="material-symbols-outlined text-lg">grid_view</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Mobile menu ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+
+  // ── Filter chips ──
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.classList.remove('active', 'bg-primary', 'text-white');
+        c.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      });
+      chip.classList.add('active', 'bg-primary', 'text-white');
+      chip.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+    });
+  });
+</script>
+
+</body>
+</html>
